@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganadores Oficiales — Capibara Of The Year 2026</title>
+  <meta name="description" content="Resultados y gráficas oficiales de Capibara Of The Year 2026 — Comunidad de yocapi_pr.">
+  <link rel="icon" href="./img/coty-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="tga-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <div class="brand-mark">
+          <img src="./img/coty-logo.jpg" alt="Capibara Of The Year">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">COTY 2026</span>
+          <span class="brand-sub">YOCAPI_PR · RESULTADOS OFICIALES</span>
+        </div>
+      </a>
+
+      <div class="view-switch">
+        <button type="button" class="nav-btn active" data-view="single">POR CATEGORÍA</button>
+        <button type="button" class="nav-btn" data-view="grid">VER TODAS (8)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-eyebrow">ARCHIVO OFICIAL DE RESULTADOS · EDICIÓN 2026</div>
+      <h1 class="hero-title">CAPIBARA OF THE YEAR <span class="hero-year">2026</span></h1>
+      <p class="hero-subtitle">
+        Resultados finales oficiales de la primera edición de los COTY de la comunidad de yocapi_pr.
+      </p>
+    </section>
+
+    <!-- Vista 1: Navegación por categoría -->
+    <section id="view-single" class="gallery-layout">
+      <aside class="category-rail" aria-label="Categorías">
+        <div class="rail-header">
+          <span>CATEGORÍAS</span>
+          <span id="rail-counter">1 / 8</span>
+        </div>
+        <div class="category-list" id="cat-list"></div>
+      </aside>
+
+      <div>
+        <div class="stage-panel">
+          <div class="stage-head">
+            <div>
+              <div class="stage-kicker" id="stage-kicker">CATEGORÍA 01 / 08</div>
+              <h2 class="stage-title" id="stage-title">Resultados</h2>
+            </div>
+            <a href="#" id="btn-download-img" class="tga-btn tga-btn-gold" download>DESCARGAR IMAGEN</a>
+          </div>
+          <div class="poster-frame">
+            <img id="stage-img" src="./img/coty-2026-chart.png" alt="Gráfica oficial de resultados">
+          </div>
+        </div>
+
+        <div class="stage-nav">
+          <button type="button" id="btn-prev" class="tga-btn tga-btn-outline">← ANTERIOR</button>
+          <button type="button" id="btn-next" class="tga-btn tga-btn-gold">SIGUIENTE →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista 2: Todas las gráficas -->
+    <section id="view-grid" style="display: none;">
+      <div class="all-grid" id="all-grid"></div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox-backdrop" style="display: none;">
+    <button type="button" class="lightbox-close" id="btn-close-lb" aria-label="Cerrar">✕</button>
+    <img id="lightbox-img" src="" alt="Vista ampliada" class="lightbox-img">
+  </div>
+
+  <footer class="footer">
+    CAPIBARA OF THE YEAR 2026 · COMUNIDAD YOCAPI_PR
+  </footer>
+
+  <script>
+    const CHARTS = [
+      { num: '01', title: 'Clip del Año', file: './img/coty-2026-chart.png' },
+      { num: '02', title: 'Mejor Generador de Conversación', file: './img/coty-2026-chart (1).png' },
+      { num: '03', title: 'Mejor OG Activo', file: './img/coty-2026-chart (2).png' },
+      { num: '04', title: 'Mejor Creador de Clips', file: './img/coty-2026-chart (3).png' },
+      { num: '05', title: 'Fail del Año', file: './img/coty-2026-chart (4).png' },
+      { num: '06', title: 'Mejor Oportunista de Blerp', file: './img/coty-2026-chart (5).png' },
+      { num: '07', title: 'Mejor Artista', file: './img/coty-2026-chart (6).jpeg' },
+      { num: '08', title: 'Moderador del Año', file: './img/coty-2026-chart (7).png' }
+    ];
+
+    let activeIndex = 0;
+
+    function renderSingle() {
+      const item = CHARTS[activeIndex];
+      document.getElementById('rail-counter').textContent = `${activeIndex + 1} / ${CHARTS.length}`;
+      document.getElementById('stage-kicker').textContent = `CATEGORÍA ${item.num} / 0${CHARTS.length}`;
+      document.getElementById('stage-title').textContent = item.title;
+      document.getElementById('stage-img').src = item.file;
+      document.getElementById('stage-img').alt = item.title;
+      document.getElementById('btn-download-img').href = item.file;
+
+      const listEl = document.getElementById('cat-list');
+      listEl.innerHTML = CHARTS.map((c, idx) => `
+        <button type="button" class="cat-chip ${idx === activeIndex ? 'active' : ''}" data-idx="${idx}">
+          <span class="cat-num">${c.num}</span>
+          <span class="cat-label">${c.title}</span>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeIndex = Number(btn.dataset.idx);
+          renderSingle();
+        });
+      });
+
+      document.getElementById('btn-prev').disabled = activeIndex === 0;
+      document.getElementById('btn-next').disabled = activeIndex === CHARTS.length - 1;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('all-grid');
+      grid.innerHTML = CHARTS.map((c, idx) => `
+        <article class="grid-card">
+          <img src="${c.file}" alt="${c.title}" data-full="${c.file}">
+          <div class="grid-card-foot">
+            <span class="grid-card-title">${c.num} · ${c.title}</span>
+            <a href="${c.file}" download class="tga-btn tga-btn-outline" style="padding:6px 12px; font-size:0.72rem;">DESCARGAR</a>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('img').forEach(img => {
+        img.addEventListener('click', () => openLightbox(img.dataset.full));
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'grid';
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+        const view = btn.dataset.view;
+        document.getElementById('view-single').style.display = view === 'single' ? '' : 'none';
+        document.getElementById('view-grid').style.display = view === 'grid' ? 'block' : 'none';
+        if (view === 'grid') renderGrid();
+      });
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (activeIndex > 0) { activeIndex--; renderSingle(); }
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      if (activeIndex < CHARTS.length - 1) { activeIndex++; renderSingle(); }
+    });
+    document.getElementById('stage-img').addEventListener('click', () => openLightbox(CHARTS[activeIndex].file));
+    document.getElementById('btn-close-lb').addEventListener('click', () => {
+      document.getElementById('lightbox').style.display = 'none';
+    });
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') document.getElementById('lightbox').style.display = 'none';
+    });
+
+    renderSingle();
+  </script>
+</body>
+</html>
